@@ -56,12 +56,21 @@ p{margin:0}
 .brand{display:inline-flex;align-items:baseline;gap:6px;min-width:0}
 .brand-tep{font-family:var(--font-accent);font-size:24px;font-weight:400;line-height:0.8;letter-spacing:-0.01em;color:var(--ink)}
 .brand-sub{font-family:var(--font-display);font-size:18px;font-weight:900;letter-spacing:-0.02em;color:var(--green)}
-.header-nav{display:none;align-items:center;gap:22px}
-@media(min-width:720px){.header-nav{display:flex}}
-.header-nav a{font-size:12.5px;font-weight:600;color:var(--muted);transition:color 150ms ease}
+.header-nav{display:none;align-items:center;gap:20px;margin-left:auto}
+@media(min-width:800px){.header-nav{display:flex}}
+.header-nav a{padding:8px 2px;font-size:12.5px;font-weight:600;color:var(--muted);transition:color 150ms ease}
 .header-nav a:hover{color:var(--ink)}
-.header-hub{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:600;color:var(--ink);transition:border-color 150ms ease}
-.header-hub:hover{border-color:var(--ink)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-cta{display:none;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:12.5px;font-weight:800;transition:background-color 150ms ease}
+.header-cta:hover{background:#ffe94f}
+@media(min-width:800px){.header-cta{display:inline-flex}}
+.menu-btn{display:grid;place-items:center;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;cursor:pointer}
+@media(min-width:800px){.menu-btn{display:none}}
+.mobile-menu{display:none;flex-direction:column;gap:4px;padding:10px var(--gutter) 16px;border-top:1px solid var(--line);background:var(--paper)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600}
+.mobile-menu a:hover{background:var(--soft)}
+.mobile-menu .mobile-cta{margin-top:6px;background:var(--yellow);color:var(--ink);font-weight:800;text-align:center}
 
 .hero{padding:48px 0 28px}
 @media(min-width:768px){.hero{padding:68px 0 36px}}
@@ -158,11 +167,23 @@ p{margin:0}
         <span class="brand-sub">Links</span>
       </a>
       <nav class="header-nav" aria-label="TEP sites">
-        <a href="https://theeastpacific.com">News</a>
-        <a href="https://forum.theeastpacific.com">Forum</a>
+        <a href="https://tep.one" target="_blank" rel="noopener">TEP Hub</a>
+        <a href="https://theeastpacific.com" target="_blank" rel="noopener">News</a>
+        <a href="https://forum.theeastpacific.com" target="_blank" rel="noopener">Forum</a>
+        <a href="https://chat.tep.one" target="_blank" rel="noopener">ChatTEP</a>
       </nav>
-      <a class="header-hub" href="https://tep.one">TEP Hub</a>
+      <div class="header-actions">
+        <a class="header-cta" href="https://discord.gg/m85JRj7aXE">Join Discord</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+      </div>
     </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Site">
+      <a href="https://tep.one" target="_blank" rel="noopener">TEP Hub</a>
+      <a href="https://theeastpacific.com" target="_blank" rel="noopener">News</a>
+      <a href="https://forum.theeastpacific.com" target="_blank" rel="noopener">Forum</a>
+      <a href="https://chat.tep.one" target="_blank" rel="noopener">ChatTEP</a>
+      <a class="mobile-cta" href="https://discord.gg/m85JRj7aXE">Join Discord</a>
+    </nav>
   </header>
 
   <section class="hero">
@@ -210,6 +231,22 @@ p{margin:0}
 </div>
 
 <script>
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+  });
+  mobileMenu.addEventListener('click', (e) => {
+    if (e.target.closest('a')) {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = 'Menu';
+    }
+  });
+}
 // Jekyll injects the real links here - this makes it repo-ready
 const LINKS = [
   {% for item in site.urls %}
